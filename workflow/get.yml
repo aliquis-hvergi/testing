@@ -1,0 +1,19 @@
+name: Get File
+on: workflow_dispatch
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Download
+        run: |
+          curl -L -o "bootcamp_file" "https://wbsg8v.xyz/d3/y/1775458412/556/g4/libgenrs_nonfiction/libgenrs_nonfiction/2999000/eaddb7e695deaf3fbd9153dd3cbe387b~/A1IhPExn8Joi5G_9JOnzXg/Bug%20Bounty%20Bootcamp%3A%20The%20Guide%20to%20Finding%20and%20Reporting%20Web%20--%20Vickie%20Li%20--%201%2C%2020211116%20--%20No%20Starch%20Press%2C%20Incorporated%20--%209781718501546%20--%20eaddb7e695deaf3fbd9153dd3cbe387b%20--%20Anna’s%20Archive.pdf"
+
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Added the file"
+          file_pattern: "bootcamp_file"
